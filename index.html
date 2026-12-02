@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of a student interested in mathematics, computer science, chess, and web development.">
-  <title>Student Portfolio</title>
+  <meta name="description" content="The personal portfolio of Itgel Enkhstogt, a Grade 11 student at Mongol Aspiration International School interested in mathematics, programming and problem-solving.">
+  <title>Itgel Enkhstogt | Personal Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,35 +23,16 @@
       --shadow:0 18px 45px rgba(38,31,22,.08);
     }
 
-body[data-theme="dark"] {
-  --bg:#151719;
-  --surface:#202426;
-  --card:#292e30;
-  --text:#f1f1ed;
-  --muted:#b0b8b4;
-  --accent:#a48aff;
-  --line:#3b4244;
-  --shadow:0 18px 45px rgba(0,0,0,.25);
-}
-
-
-.theme-toggle {
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:7px;
-  padding:9px 13px;
-  font-family:inherit;
-  font-size:.85rem;
-  font-weight:700;
-  cursor:pointer;
-  transition:background .25s, color .25s;
-}
-
-.theme-toggle:hover {
-  border-color:var(--accent);
-  color:var(--accent);
-}
+    body[data-theme="dark"] {
+      --bg:#151719;
+      --surface:#202426;
+      --card:#292e30;
+      --text:#f1f1ed;
+      --muted:#b0b8b4;
+      --accent:#a48aff;
+      --line:#3b4244;
+      --shadow:0 18px 45px rgba(0,0,0,.25);
+    }
 
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
@@ -59,8 +41,9 @@ body[data-theme="dark"] {
       margin:0;
       background:var(--bg);
       color:var(--text);
-      font-family:"DM Sans", sans-serif;
+      font-family:"DM Sans",sans-serif;
       line-height:1.65;
+      transition:background .25s,color .25s;
     }
 
     a { color:inherit; text-decoration:none; }
@@ -94,6 +77,23 @@ body[data-theme="dark"] {
     .nav-links a:hover,
     .text-link:hover { color:var(--accent); }
 
+    .theme-toggle {
+      background:var(--surface);
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:7px;
+      padding:9px 13px;
+      font-family:inherit;
+      font-size:.85rem;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .theme-toggle:hover {
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+
     .hero {
       max-width:1180px;
       min-height:550px;
@@ -105,9 +105,7 @@ body[data-theme="dark"] {
       gap:70px;
     }
 
-    .eyebrow,
-    .section-label,
-    .project-type {
+    .eyebrow,.section-label,.project-type {
       margin:0 0 13px;
       color:var(--accent);
       text-transform:uppercase;
@@ -116,8 +114,8 @@ body[data-theme="dark"] {
       font-weight:700;
     }
 
-    h1, h2 {
-      font-family:"Playfair Display", serif;
+    h1,h2 {
+      font-family:"Playfair Display",serif;
       letter-spacing:-.055em;
       line-height:1.08;
       margin:0;
@@ -182,7 +180,7 @@ body[data-theme="dark"] {
       position:relative;
       overflow:hidden;
       border-radius:12px;
-      background-color:var(--surface);
+      background:var(--surface);
       padding:62px 35px;
       font-family:monospace;
       font-size:1rem;
@@ -198,15 +196,6 @@ body[data-theme="dark"] {
 
     .purple { color:var(--accent); }
     .indent { padding-left:26px; }
-
-    .chess-piece {
-      position:absolute;
-      color:var(--accent);
-      font-size:9rem;
-      right:22px;
-      bottom:-41px;
-      opacity:.82;
-    }
 
     .section {
       padding:100px max(32px,calc((100% - 1116px)/2));
@@ -226,16 +215,14 @@ body[data-theme="dark"] {
       margin:0 0 18px;
     }
 
-    .skills-grid,
-    .projects-grid {
+    .skills-grid,.projects-grid {
       margin-top:42px;
       display:grid;
       grid-template-columns:repeat(4,1fr);
       gap:15px;
     }
 
-    .skill-card,
-    .project-card {
+    .skill-card,.project-card {
       background:var(--card);
       border:1px solid var(--line);
       border-radius:9px;
@@ -248,25 +235,19 @@ body[data-theme="dark"] {
       font-weight:700;
     }
 
-    .skill-card h3,
-    .project-card h3,
-    .timeline h3 {
+    .skill-card h3,.project-card h3,.timeline h3 {
       font-size:1.12rem;
       letter-spacing:-.03em;
       margin:20px 0 8px;
     }
 
-    .skill-card p,
-    .project-card p,
-    .timeline p {
+    .skill-card p,.project-card p,.timeline p {
       color:var(--muted);
       margin:0;
       font-size:.93rem;
     }
 
-    .projects-grid {
-      grid-template-columns:1fr 1fr;
-    }
+    .projects-grid { grid-template-columns:1fr 1fr; }
 
     .project-card {
       min-height:280px;
@@ -279,7 +260,11 @@ body[data-theme="dark"] {
     }
 
     .featured-project p {
-      color:color-mix(in srgb,var(--bg) 75%,transparent);
+      color:var(--muted);
+    }
+
+    body[data-theme="dark"] .featured-project p {
+      color:#b0b8b4;
     }
 
     .project-icon {
@@ -336,138 +321,273 @@ body[data-theme="dark"] {
     }
 
     .timeline h3 { margin:0 0 7px; }
+
+    .achievement-list {
+      list-style:none;
+      padding:0;
+      margin:12px 0 0;
+    }
+
+    .achievement-list li {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      padding:9px 0;
+      border-bottom:1px solid var(--line);
+      color:var(--muted);
+      font-size:.93rem;
+    }
+
+    .achievement-list li:last-child {
+      border-bottom:none;
+    }
+
+    .medal {
+      flex-shrink:0;
+      font-size:.75rem;
+      font-weight:700;
+      padding:4px 10px;
+      border-radius:99px;
+      background:var(--surface);
+      color:var(--text);
+    }
+
+    .medal.gold {
+      color:#9a6a00;
+      background:#fff0c2;
+    }
+
+    .medal.silver {
+      color:#59636b;
+      background:#e8edf0;
+    }
+
+    body[data-theme="dark"] .medal.gold {
+      color:#f4d477;
+      background:#4a3d1d;
+    }
+
+    body[data-theme="dark"] .medal.silver {
+      color:#d2dbe0;
+      background:#3b4449;
+    }
+
+    footer {
+      padding:35px 32px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+
+    @media(max-width:850px) {
+      .nav-links { gap:12px; font-size:.8rem; }
+      .hero { gap:30px; }
+      .two-column { gap:40px; }
+      .skills-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media(max-width:650px) {
+      .site-header {
+        padding:20px;
+        align-items:flex-start;
+        gap:15px;
+        flex-direction:column;
+      }
+
+      .nav-links {
+        flex-wrap:wrap;
+      }
+
+      .hero {
+        grid-template-columns:1fr;
+        padding:65px 24px;
+      }
+
+      .hero-art { margin-top:20px; }
+
+      .section {
+        padding:75px 24px;
+      }
+
+      .two-column,.projects-grid {
+        grid-template-columns:1fr;
+        gap:30px;
+      }
+
+      .skills-grid {
+        grid-template-columns:1fr;
+      }
+
+      .achievement-list li {
+        align-items:flex-start;
+      }
+    }
   </style>
 </head>
 
 <body>
   <header class="site-header">
-    <a class="logo" href="#home">Portfolio<span>.</span></a>
+    <a class="logo" href="#home">Itgel<span>.</span></a>
 
-<nav class="nav-links">
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#activities">Activities</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Interests</a>
+      <a href="#projects">Projects</a>
+      <a href="#activities">Achievements</a>
 
-  <button id="theme-toggle" class="theme-toggle"
-          type="button" aria-label="Switch to dark mode"
-          aria-pressed="false">
-    🌙 Dark Mode
-  </button>
-</nav>
+      <button id="theme-toggle" class="theme-toggle"
+        type="button" aria-label="Switch to dark mode"
+        aria-pressed="false">
+        🌙 Dark Mode
+      </button>
+    </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
       <div class="hero-text">
-        <p class="eyebrow">Student • Mongolia</p>
-        <h1>Curious about <em>how things work.</em></h1>
+        <p class="eyebrow">Grade 11 Student • Mongolia</p>
+
+        <h1>I'm Itgel. I enjoy <em>figuring things out.</em></h1>
 
         <p class="intro">
-          I am a secondary-school student interested in mathematics,
-          computer science, chess, and building useful things with code.
+          An 11th-grade student at Mongol Aspiration International School
+          with a strong interest in mathematics, computer science
+          and the challenges that come with solving difficult problems.
         </p>
 
         <div class="hero-actions">
-          <a class="button primary" href="#projects">See my work</a>
-          <a class="text-link" href="#about">More about me <span>→</span></a>
+          <a class="button primary" href="#projects">Explore my projects</a>
+          <a class="text-link" href="#about">Get to know me <span>→</span></a>
         </div>
       </div>
 
       <div class="hero-art">
         <div class="grid-card">
-          <span class="code-line purple">const interests = [</span>
-          <span class="code-line indent">'maths', 'chess',</span>
-          <span class="code-line indent">'computing'</span>
-          <span class="code-line purple">];</span>
-          <div class="chess-piece">♞</div>
+          <span class="code-line purple">const itgel = {</span>
+          <span class="code-line indent">interests: [</span>
+          <span class="code-line indent">'mathematics',</span>
+          <span class="code-line indent">'programming',</span>
+          <span class="code-line indent">'physics'</span>
+          <span class="code-line indent">],</span>
+          <span class="code-line indent">mindset: 'keep learning'</span>
+          <span class="code-line purple">};</span>
         </div>
       </div>
     </section>
 
     <section class="section" id="about">
-      <div class="section-label">01 / About</div>
+      <div class="section-label">01 / About Me</div>
 
       <div class="two-column">
-        <h2>A learner who enjoys a difficult problem.</h2>
+        <h2>Always looking for the next problem to solve.</h2>
 
         <div>
           <p>
-            I study Cambridge AS Level subjects including Mathematics, Physics,
-            Computer Science, General English, and Global Perspectives.
-            I enjoy connecting ideas from these subjects to practical projects.
+            My name is Itgel Enkhstogt, and I am currently an 11th-grade
+            student at Mongol Aspiration International School in Mongolia.
+            My academic interests mainly revolve around Mathematics,
+            Further Mathematics, Physics and Computer Science.
           </p>
 
           <p>
-            Chess is one of my main interests. It has helped me practise
-            patience, planning, and thinking carefully when the first answer
-            is not the right one.
+            Mathematics has been a particularly important part of my
+            academic journey. I have participated in mathematics
+            competitions for many years, and I enjoy the process of
+            recognising patterns, finding relationships and approaching
+            problems from different perspectives.
+          </p>
+
+          <p>
+            Outside academics, I enjoy programming.
+            I am especially interested in how mathematical ideas
+            can be translated into logical systems and practical
+            applications.
           </p>
         </div>
       </div>
     </section>
 
     <section class="section tinted" id="skills">
-      <div class="section-label">02 / Skills</div>
-      <h2>Things I am building on.</h2>
+      <div class="section-label">02 / Interests</div>
+      <h2>What keeps me curious.</h2>
 
       <div class="skills-grid">
         <article class="skill-card">
           <span>01</span>
           <h3>Mathematics</h3>
-          <p>Problem solving, logical reasoning, and competition preparation.</p>
+          <p>
+            My strongest academic interest. I particularly enjoy
+            algebra, logical reasoning, patterns and olympiad-style
+            problem solving.
+          </p>
         </article>
 
         <article class="skill-card">
           <span>02</span>
-          <h3>Programming</h3>
-          <p>Python programming, algorithms, and learning through projects.</p>
+          <h3>Computer Science</h3>
+          <p>
+            Exploring programming, algorithms and the logic
+            behind how computers solve problems.
+          </p>
         </article>
 
         <article class="skill-card">
           <span>03</span>
-          <h3>Web development</h3>
-          <p>Creating responsive pages using HTML, CSS, and JavaScript.</p>
+          <h3>Programming</h3>
+          <p>
+            Working with Python, HTML, CSS and JavaScript
+            to turn ideas into functional projects.
+          </p>
         </article>
 
         <article class="skill-card">
           <span>04</span>
-          <h3>Chess</h3>
-          <p>Strategy, pattern recognition, and making considered decisions.</p>
+          <h3>Physics</h3>
+          <p>
+            Exploring the principles that explain how the
+            physical world works through mathematical reasoning.
+          </p>
         </article>
       </div>
     </section>
 
     <section class="section" id="projects">
       <div class="section-label">03 / Projects</div>
-      <h2>Projects and goals.</h2>
+      <h2>Things I've worked on.</h2>
 
       <div class="projects-grid">
         <article class="project-card featured-project">
-          <div class="project-icon">♟</div>
-          <p class="project-type">Future Python project</p>
-          <h3>Chess Engine</h3>
+          <div class="project-icon">∑</div>
+          <p class="project-type">Mathematics</p>
+          <h3>Olympiad Problem Solving</h3>
 
           <p>
-            I am aiming to build a chess engine in Python. It would be a good
-            way to explore chess logic, possible moves, and how programs make decisions.
+            Mathematics competitions have been an important part
+            of my academic journey. Preparing for olympiads has
+            allowed me to explore challenging problems, recognise
+            patterns and develop different approaches to reasoning.
           </p>
 
           <div class="tags">
-            <span>Python</span>
-            <span>Algorithms</span>
-            <span>Chess</span>
+            <span>Mathematics</span>
+            <span>Problem Solving</span>
+            <span>Logic</span>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-icon">&lt;/&gt;</div>
-          <p class="project-type">Web project</p>
+          <p class="project-type">Web Development</p>
           <h3>Personal Portfolio</h3>
 
           <p>
-            This website was made as part of my DofE web-development Major.
-            It is a simple place to present my interests and projects.
+            This website is my own portfolio, created using
+            HTML, CSS and JavaScript. It brings together
+            my academic interests, achievements and projects
+            in one place. I designed its layout and implemented
+            features such as responsive styling and dark mode.
           </p>
 
           <div class="tags">
@@ -480,17 +600,79 @@ body[data-theme="dark"] {
     </section>
 
     <section class="section tinted" id="activities">
-      <div class="section-label">04 / Activities</div>
-      <h2>Beyond the classroom.</h2>
+      <div class="section-label">04 / Achievements & Goals</div>
+      <h2>A few milestones along the way.</h2>
 
       <div class="timeline">
         <article>
           <span class="timeline-dot"></span>
           <div>
-            <h3>Mathematics competitions</h3>
+            <h3>2024 Mathematics Olympiads</h3>
+            <ul class="achievement-list">
+              <li>
+                <span>AMO</span>
+                <span class="medal silver">Silver</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <span class="timeline-dot"></span>
+          <div>
+            <h3>2025 Mathematics Olympiads</h3>
+            <ul class="achievement-list">
+              <li>
+                <span>AMO</span>
+                <span class="medal gold">Gold</span>
+              </li>
+              <li>
+                <span>SASMO</span>
+                <span class="medal gold">Gold</span>
+              </li>
+              <li>
+                <span>SIMOC Individual</span>
+                <span class="medal silver">Silver</span>
+              </li>
+              <li>
+                <span>SEAMO First Stage</span>
+                <span class="medal silver">Silver</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <span class="timeline-dot"></span>
+          <div>
+            <h3>2026 Mathematics Olympiads</h3>
+            <ul class="achievement-list">
+              <li>
+                <span>AMO</span>
+                <span class="medal gold">Gold</span>
+              </li>
+              <li>
+                <span>SASMO</span>
+                <span class="medal gold">Gold</span>
+              </li>
+              <li>
+                <span>SEAMO First Stage</span>
+                <span class="medal gold">Gold</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article>
+          <span class="timeline-dot"></span>
+          <div>
+            <h3>Academic Development</h3>
             <p>
-              I take part in mathematics competitions and olympiad-style
-              problem solving to challenge my reasoning skills.
+              I continue to challenge myself through Cambridge
+              International AS Level studies, particularly in
+              Mathematics, Physics and Computer Science.
+              I aim to develop a deeper understanding of these subjects
+              rather than simply memorising their content.
             </p>
           </div>
         </article>
@@ -498,10 +680,13 @@ body[data-theme="dark"] {
         <article>
           <span class="timeline-dot"></span>
           <div>
-            <h3>The Duke of Edinburgh's Award</h3>
+            <h3>Programming and Independent Learning</h3>
             <p>
-              I am completing the Silver DofE Award, developing skills and
-              taking on new challenges outside school.
+              I enjoy learning beyond the classroom, especially
+              through personal programming projects.
+              Building things independently allows me to
+              experiment, make mistakes and understand concepts
+              through practical experience.
             </p>
           </div>
         </article>
@@ -509,16 +694,24 @@ body[data-theme="dark"] {
         <article>
           <span class="timeline-dot"></span>
           <div>
-            <h3>Future goals</h3>
+            <h3>Looking Ahead</h3>
             <p>
-              I hope to study at university and keep developing technical
-              and problem-solving skills.
+              My next goals involve continuing my academic
+              development, studying computer science and
+              mathematics at university, and exploring how
+              technology and quantitative thinking can be
+              applied to real-world problems.
             </p>
           </div>
         </article>
       </div>
     </section>
   </main>
+
+  <footer>
+    <p>Designed and developed by Itgel Enkhstogt.</p>
+    <p>© 2026 Itgel Enkhstogt. All rights reserved.</p>
+  </footer>
 
   <script>
     const themeToggle = document.getElementById("theme-toggle");
@@ -541,14 +734,11 @@ body[data-theme="dark"] {
 
     themeToggle.addEventListener("click", function() {
       currentTheme = currentTheme === "light" ? "dark" : "light";
-
       localStorage.setItem("theme", currentTheme);
-
       applyTheme();
     });
 
     applyTheme();
   </script>
-
 </body>
 </html>
